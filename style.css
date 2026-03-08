@@ -1,0 +1,274 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Шапка */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeIn 1.5s ease-in;
+}
+
+header h1 {
+    font-size: 3.5em;
+    color: #d53f8c;
+    text-shadow: 2px 2px 4px rgba(214, 63, 140, 0.2);
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.3em;
+    color: #b13e6b;
+    font-style: italic;
+    border-bottom: 2px solid #fbb6d2;
+    padding-bottom: 15px;
+    display: inline-block;
+}
+
+/* Галерея */
+.gallery {
+    margin: 30px 0;
+    transition: transform 0.3s ease;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.gallery img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    width: auto;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 10px 25px rgba(214, 63, 140, 0.3);
+    transition: all 0.3s ease;
+    object-fit: contain;
+}
+
+.gallery img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 35px rgba(214, 63, 140, 0.4);
+    border-color: #fdf2f8;
+}
+
+/* Карточки */
+.cards {
+    margin: 30px 0;
+    width: 100%;
+    max-width: 300px;
+}
+
+.card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(214, 63, 140, 0.15);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(214, 63, 140, 0.25);
+    border-color: #fbb6d2;
+}
+
+.card h2 {
+    color: #d53f8c;
+    font-size: 2em;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.card p {
+    color: #9f4d6e;
+    font-size: 1.2em;
+    line-height: 1.5;
+}
+
+/* Кнопка */
+.surprise-btn {
+    background: linear-gradient(45deg, #d53f8c, #e9739f);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 30px 0 20px;
+    box-shadow: 0 4px 15px rgba(214, 63, 140, 0.4);
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 2px solid transparent;
+}
+
+.surprise-btn:hover {
+    background: linear-gradient(45deg, #c4387c, #d95b8c);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(214, 63, 140, 0.5);
+}
+
+.surprise-btn:active {
+    transform: scale(0.95);
+}
+
+/* Сюрприз контейнер */
+.surprise {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px 0 30px;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.surprise.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Фото в сюрпризе */
+.surprise-img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 15px 30px rgba(214, 63, 140, 0.3);
+    transition: all 0.3s ease;
+    animation: popUp 0.6s ease-out;
+}
+
+.surprise-img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(214, 63, 140, 0.4);
+    border-color: #fbb6d2;
+}
+
+/* Текст сюрприза */
+.surprise-text {
+    background: white;
+    padding: 20px 40px;
+    border-radius: 15px;
+    font-size: 1.8em;
+    color: #d53f8c;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(214, 63, 140, 0.2);
+    border: 2px dashed #fbb6d2;
+    animation: slideUp 0.8s ease-out;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popUp {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    70% {
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+    
+    header p {
+        font-size: 1.1em;
+    }
+    
+    .gallery img {
+        max-height: 300px;
+    }
+    
+    .surprise {
+        max-width: 400px;
+    }
+    
+    .surprise-text {
+        font-size: 1.4em;
+        padding: 15px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .gallery img {
+        max-height: 250px;
+    }
+    
+    .card {
+        padding: 20px 15px;
+    }
+    
+    .card h2 {
+        font-size: 1.6em;
+    }
+    
+    .surprise-btn {
+        padding: 12px 30px;
+        font-size: 1.1em;
+    }
+    
+    .surprise {
+        max-width: 300px;
+    }
+    
+    .surprise-text {
+        font-size: 1.2em;
+        padding: 12px 20px;
+    }
+}
